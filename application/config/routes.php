@@ -59,6 +59,14 @@ $route['translate_uri_dashes'] = FALSE;
 $route['process']   = 'Auth/process';
 $route['logout']    = 'Auth/logout';
 
+// Portal SSO; akun dan hak akses tetap berasal dari POS Security.
+$route['sso/login'] = 'Auth/sso_login';
+$route['sso/callback'] = 'Auth/sso_callback';
+$route['auth/sso/start'] = 'Auth/sso_login';
+$route['auth/sso/callback'] = 'Auth/sso_callback';
+$route['auth/logout'] = 'Auth/logout';
+$route['api/session'] = 'Auth/session_info';
+
 // Arsip Dokumen Digital
 $route['digdocs'] = 'digdocs/C_Digdocs';
 $route['digdocs/(add|save|import|notifications)'] = 'digdocs/C_Digdocs/$1';

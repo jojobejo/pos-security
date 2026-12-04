@@ -1,5 +1,7 @@
 .DS_Store
 /uploads/checklist_kendaraan/
+/upload/digdoc/*
+!/upload/digdoc/.htaccess
 
 application/cache/*
 !application/cache/index.html

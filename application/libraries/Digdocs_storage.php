@@ -28,6 +28,12 @@ class Digdocs_storage
         $directory = realpath($configured);
         $webRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
         $project = realpath(FCPATH);
+        // The requested application-local storage is allowed only at this exact
+        // path with its web-denial file present. Other public paths stay rejected.
+        $internal = $directory && $project
+            && strcasecmp(str_replace('\\', '/', $directory), str_replace('\\', '/', $project) . '/upload/digdoc') === 0
+            && is_file($directory . '/.htaccess')
+            && strpos(file_get_contents($directory . '/.htaccess'), 'Require all denied') !== false;
         // Windows uses NTFS ACLs; fileperms() does not describe those permissions.
         $mode = $directory && PHP_OS_FAMILY !== 'Windows' ? fileperms($directory) : null;
         // macOS ACLs can allow adding and deleting files even when is_writable() returns false.
@@ -35,7 +41,7 @@ class Digdocs_storage
         if (!$directory || !$webRoot || !is_dir($directory)
             || !is_readable($directory)
             || (PHP_OS_FAMILY !== 'Windows' && ($mode === false || ($mode & 0077) !== 0))
-            || $this->within($directory, $webRoot) || $this->within($directory, $project)
+            || (!$internal && ($this->within($directory, $webRoot) || $this->within($directory, $project)))
             || $this->within($webRoot, $directory) || $this->within($project, $directory)) {
             throw new RuntimeException('Penyimpanan privat arsip belum tersedia.');
         }

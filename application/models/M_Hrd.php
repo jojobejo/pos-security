@@ -562,10 +562,15 @@ class M_Hrd extends CI_Model
             return;
         }
 
-        // ALIF KURNIAWAN is a legacy label for the ALIF account.
-        $owners = ($username === 'ALIF')
-            ? ['ALIF', 'ALIF KURNIAWAN']
+        // Both logistics recipients handle the shared department queue,
+        // including historical packages addressed to their account names.
+        $owners = in_array($username, ['ALIF', 'YUNIKA'], true)
+            ? ['LOGISTIK', 'LOGISTIC', 'ALIF', 'ALIF KURNIAWAN', 'YUNIKA']
             : [$username];
+
+        if ($username === 'SUPRI') {
+            $owners[] = 'SUPRIYANTO';
+        }
 
         $escapedOwners = array();
         foreach ($owners as $owner) {

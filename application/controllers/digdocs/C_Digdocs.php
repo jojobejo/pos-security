@@ -4,7 +4,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 require_once APPPATH . 'libraries/Digdocs_storage.php';
 require_once APPPATH . 'libraries/Digdocs_preview.php';
 
-class C_Digdocs extends CI_Controller
+class C_Digdocs extends MY_Controller
 {
     const PAGE_SIZE = 25;
 

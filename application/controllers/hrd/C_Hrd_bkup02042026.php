@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class C_Hrd extends CI_Controller
+class C_Hrd extends MY_Controller
 {
 
 

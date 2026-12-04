@@ -1,5 +1,7 @@
 # Arsip Dokumen Digital
 
+**Pembaruan lokasi storage:** sesuai permintaan pengguna, default kini `upload/digdoc/` dalam folder aplikasi dengan akses HTTP ditolak oleh `.htaccess`. DIGDOCS_STORAGE_DIR dapat mengarahkan ke path absolut tersebut atau storage privat eksternal. Panduan lama tentang kewajiban lokasi di luar proyek di bawah digantikan oleh [konfigurasi terbaru](digdocs-production-storage.md#konfigurasi-terbaru-sesuai-permintaan-pengguna). Aturan penolakan web wajib diverifikasi pada setiap server; jangan menyajikan direktori lampiran secara publik.
+
 Buka **Arsip Dokumen Digital** dari menu `HRD2` atau langsung di `/digdocs`. `GA1` diarahkan ke arsip setelah login.
 
 ## Migrasi dan akun

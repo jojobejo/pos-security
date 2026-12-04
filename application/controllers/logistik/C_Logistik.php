@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class C_Logistik extends CI_Controller
+class C_Logistik extends MY_Controller
 {
 
 

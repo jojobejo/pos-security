@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class C_Hrd extends CI_Controller
+class C_Hrd extends MY_Controller
 {
 
 
@@ -778,7 +778,7 @@ class C_Hrd extends CI_Controller
     {
         $id     = $this->input->post('id_isi');
 
-        $this->M_Inventaris->hapuslapissue($id);
+        $this->M_Hrd->hapuslapissue($id);
         redirect('hrd_lap_issue');
     }
     public function update_status_issue($id)
@@ -1620,7 +1620,7 @@ class C_Hrd extends CI_Controller
     {
         $username = $this->session->userdata('username');
         $department = $this->session->userdata('departemen');
-        return strtoupper(trim((string) $username)) === 'ALIF'
+        return in_array(strtoupper(trim((string) $username)), ['ALIF', 'YUNIKA'], true)
             || ($username === 'HRD2' && $department === 'HRD&GA')
             || in_array($department, ['KEUANGAN', 'MIA', 'HRD & GA'], true);
     }
@@ -1735,7 +1735,7 @@ class C_Hrd extends CI_Controller
 
     public function get_paket_by_id($id)
     {
-        if (strtoupper(trim((string) $this->session->userdata('username'))) === 'ALIF') {
+        if ($this->paket_pos_confirmation_only()) {
             $this->output->set_status_header(403);
             $this->output->set_content_type('application/json');
             $this->output->set_output(json_encode(['status' => false]));
@@ -1750,7 +1750,7 @@ class C_Hrd extends CI_Controller
     {
         $id = $this->input->post('id');
         $username = strtoupper(trim((string) $this->session->userdata('username')));
-        if ($username === 'ALIF') {
+        if ($this->paket_pos_confirmation_only()) {
             $this->output->set_status_header(403);
             $this->output->set_content_type('application/json');
             $this->output->set_output(json_encode(['status' => false]));
@@ -1773,7 +1773,7 @@ class C_Hrd extends CI_Controller
 
     public function hapus_penerimaan_paket()
     {
-        if (strtoupper(trim((string) $this->session->userdata('username'))) === 'ALIF') {
+        if ($this->paket_pos_confirmation_only()) {
             $this->output->set_status_header(403);
             $this->output->set_content_type('application/json');
             $this->output->set_output(json_encode(['status' => false]));
@@ -1797,7 +1797,7 @@ class C_Hrd extends CI_Controller
     public function tambah_penerimaan_paket()
     {
         $username = strtoupper(trim((string) $this->session->userdata('username')));
-        if ($username === 'ALIF') {
+        if ($this->paket_pos_confirmation_only()) {
             $this->output->set_status_header(403);
             $this->output->set_content_type('application/json');
             $this->output->set_output(json_encode(['status' => false]));

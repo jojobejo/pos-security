@@ -147,7 +147,8 @@
             <!-- END AKSES LV 1 -->
 
             <!-- START AKSES LV 1 USER ADM LOGISTIK -->
-          <?php elseif (in_array(strtolower((string) $this->session->userdata('username')), ['alif', 'marisa'], true)) : ?>
+          <?php elseif (in_array(strtolower((string) $this->session->userdata('username')), ['alif', 'marisa'], true)
+              && !($this->session->userdata('akses_lv') == '1' && $this->session->userdata('departemen') === 'LOGISTIK')) : ?>
             <li class="nav-item">
               <a href="<?php echo base_url('hrd_lap_paket_pos') ?>" class="nav-link">
                 <i class="nav-icon fa fa-box"></i>
@@ -211,6 +212,15 @@
                 </p>
               </a>
             </li>
+
+            <?php if (in_array(strtolower((string) $this->session->userdata('username')), ['yunika', 'alif'], true)) : ?>
+              <li class="nav-item">
+                <a href="<?= base_url('hrd_lap_paket_pos') ?>" class="nav-link">
+                  <i class="nav-icon fa fa-box"></i>
+                  <p>Penerimaan Paket</p>
+                </a>
+              </li>
+            <?php endif; ?>
 
             <!-- END AKSES LV 1 USER LOGISTIK -->
 

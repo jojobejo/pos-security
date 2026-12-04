@@ -28,6 +28,9 @@
           </div>
         </div>
       </form>
+      <?php if (!empty($sso_available)) : ?>
+        <a href="<?= base_url('sso/login') ?>" class="btn btn-outline-primary btn-block mt-3">Masuk melalui Portal KARISMA ERP</a>
+      <?php endif; ?>
       <?php if ($this->session->flashdata("gagal")) : ?>
         <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
           <?php echo "<center>" . $this->session->flashdata("gagal") . "</center>" ?>
