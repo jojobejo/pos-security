@@ -4,6 +4,20 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class M_User extends CI_Model
 {
+    public function get_password_account($id)
+    {
+        return $this->db->select('id, password')->where('id', (int) $id)
+            ->get('hrdga_user')->row();
+    }
+
+    public function change_own_password($id, $previousHash, $newHash)
+    {
+        // Compare-and-update prevents overwriting a concurrent password reset.
+        $updated = $this->db->where('id', (int) $id)->where('password', $previousHash)
+            ->update('hrdga_user', ['password' => $newHash]);
+        return $updated && $this->db->affected_rows() === 1;
+    }
+
     public function getAll()
     {
         return $this->db->select('id, nama_user, username, departemen, akses_lv')

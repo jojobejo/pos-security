@@ -202,6 +202,8 @@ $route['export_data_checklist_kendaraan']       = 'hrd/C_Hrd/export_laporan_chec
 $route['detail_checklist_kendaraan/(:any)']     = 'hrd/C_Hrd/detail_checklist/$1';
 
 //UserAccount
+$route['ganti-password'] = 'user/Password/index';
+$route['ganti-password/simpan'] = 'user/Password/update';
 $route['userAdmin']                             = 'user/Admin';
 $route['updateUser/(:num)']                     = 'user/Admin/update/$1';
 

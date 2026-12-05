@@ -335,6 +335,7 @@ class Auth extends CI_Controller
             'sso_portal_username',
             'sso_portal_name',
             'digdocs_csrf',
+            'password_csrf',
             'portal_sso',
         ];
         $this->session->unset_userdata($keys);

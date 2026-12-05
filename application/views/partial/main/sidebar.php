@@ -407,6 +407,12 @@
 
           <?php if ($this->session->userdata('status') === 'is_login') : ?>
             <li class="nav-item">
+              <a href="<?= html_escape(site_url('ganti-password')) ?>" class="nav-link<?= $this->uri->segment(1) === 'ganti-password' ? ' active' : '' ?>">
+                <i class="nav-icon fas fa-key"></i>
+                <p>Ganti Password</p>
+              </a>
+            </li>
+            <li class="nav-item">
               <a href="<?= base_url('logout') ?>" class="nav-link">
                 <i class="nav-icon fas fa-sign-out-alt"></i>
                 <p>Log Out</p>
