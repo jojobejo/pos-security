@@ -67,6 +67,48 @@ Route sekarang membangun workbook melalui callback ke library baru
 Library digunakan untuk route distribusi ini; route ekspor lain belum memakai
 alur pengiriman yang baru. Tidak ada perubahan query database.
 
+## Log khusus di application/logs
+
+Kegagalan ekspor sekarang dicatat langsung ke file harian berikut, termasuk
+ketika `log_threshold = 0`:
+
+```text
+application/logs/export_hrd_lap_distribusi-YYYY-MM-DD.php
+```
+
+Nama tanggal mengikuti timezone PHP server. Folder dibuat otomatis jika belum
+ada dan PHP memiliki izin untuk membuatnya. File dibuat pada kegagalan pertama;
+ekspor sukses tidak membuat log error. Kegagalan berikutnya pada hari yang sama
+ditambahkan ke file yang sama dengan exclusive file lock.
+
+Setiap entri berisi waktu beserta timezone, route, tahap yang gagal
+(`build_workbook`, `write_xlsx`, `validate_xlsx`, atau `prepare_response`), versi
+PHP, SAPI, tipe exception, severity jika tersedia, pesan asli, file, nomor baris,
+dan stack trace tanpa argumen fungsi. Payload request dan session tidak ditambahkan.
+Pesan exception dapat berisi informasi internal; periksa log melalui File Manager.
+File memakai guard PHP seperti log CodeIgniter, dan folder `application` tetap
+dilindungi `.htaccess` yang sudah ada.
+
+Untuk menggunakan log:
+
+1. Unggah versi terbaru `application/libraries/Excel_download.php` ke server yang
+   sudah menggunakan perbaikan alur ekspor sebelumnya. Paket lengkap tetap
+   menyertakan seluruh file perbaikan ekspor.
+2. Pastikan `application/logs` writable oleh proses PHP. Jika folder belum ada,
+   library mencoba membuatnya dengan mode `0750` (dipengaruhi umask server).
+3. Klik **Export Data** sekali lagi untuk menghasilkan error terbaru.
+4. Buka File Manager hosting, masuk ke
+   `domains/karismaerp.com/public_html/pos-security/application/logs` atau folder
+   `pos-security/application/logs` sesuai root File Manager.
+5. Buka `export_hrd_lap_distribusi-YYYY-MM-DD.php` sesuai tanggal server dengan
+   fitur **Edit/View**, lalu salin entri JSON terakhir untuk pemeriksaan.
+
+Halaman error menyebut lokasi relatif file yang berhasil ditulis. Jika penulisan
+gagal, halaman menyebut bahwa log khusus tidak dapat ditulis dan meminta pemeriksaan
+izin folder. Fallback `error_log()` PHP/server tetap digunakan. Tidak ada
+perubahan `log_threshold` global. File dipisah per hari, tanpa penghapusan otomatis;
+arsipkan/hapus log lama melalui File Manager sesuai kebutuhan operasional.
+
 ## Deployment
 
 Unggah semua file aplikasi berikut, dengan struktur folder yang sama pada server
@@ -97,12 +139,8 @@ tanpa mengganti PHP XAMPP atau konfigurasi server aplikasi.
 4. Buka `laporan_keluar_masuk_distribusi.xlsx` dan periksa kolom A sampai M
    serta isi datanya. Unduh file baru setelah deployment; file lama yang rusak
    tidak berubah.
-5. Jika muncul pesan gagal ekspor, periksa log aplikasi/PHP untuk prefix
-   `export_hrd_lap_distribusi` dan waktu request. Pada checkout ini
-   `log_threshold = 0`, sehingga library juga memakai `error_log()` untuk
-   mencatat kegagalan di log PHP/server. Tidak ada perubahan konfigurasi logging
-   global. Log CodeIgniter tersedia jika threshold di server mengaktifkan error
-   logging dan direktori log writable.
+5. Jika muncul pesan gagal ekspor, baca file harian khusus di `application/logs`
+   sesuai petunjuk **Log khusus di application/logs** di atas.
 
 ## Validasi teknis
 
@@ -117,6 +155,13 @@ tanpa mengganti PHP XAMPP atau konfigurasi server aplikasi.
   nama file tepat, Content-Length sesuai, XML valid dan data contoh sesuai.
 - Warning model yang disimulasikan menghasilkan HTTP 500 tanpa header attachment
   dan detail warning tercatat di log. File dan server test sementara dibersihkan.
+- Regresi log khusus pada PHP 7.4.33 dan 8.2.37 lulus: logging CodeIgniter dibuat
+  nonaktif dalam fixture; folder/file harian dibuat otomatis, dua kegagalan
+  ditambahkan tanpa mengulang guard PHP, detail error/stage/runtime/severity/file/
+  line/trace sesuai, dan respons tidak membocorkan error internal. Simulasi lokasi
+  log yang tidak bisa digunakan tetap menghasilkan HTTP 500 dan petunjuk izin
+  folder, dengan fallback log PHP. Seluruh log fixture memakai folder temporary
+  terpisah, bukan `application/logs` aplikasi nyata.
 - Jalankan kedua script dengan executable PHP yang hendak diperiksa, misalnya
   `C:\xampp\php\php.exe tests/hrd_distribution_export_http_test.php`.
 - Validasi belum menggunakan sesi HRD/database produksi atau membuka Microsoft

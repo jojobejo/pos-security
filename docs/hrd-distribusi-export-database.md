@@ -6,6 +6,8 @@ Penyesuaian atribut kompatibilitas return type pada lima iterator PHPExcel
 juga tidak memerlukan perubahan database.
 Perubahan alur pengiriman XLSX melalui file temporary dan penyesuaian parameter
 PHP 8.2 pada library tidak memerlukan perubahan database.
+Log error ekspor harian di `application/logs` ditulis ke filesystem; tidak ada
+tabel log baru, query tambahan, migrasi, maupun perubahan data database.
 
 Controller tetap membaca data melalui `M_Hrd->get_all_laporan()->result()`.
 Query dan pemetaan kolom laporan tidak diubah. Validasi dilakukan menggunakan

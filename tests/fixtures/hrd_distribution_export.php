@@ -10,7 +10,8 @@ ini_set('display_errors', '1');
 define('BASEPATH', dirname(__DIR__, 2) . '/system/');
 define('APPPATH', dirname(__DIR__, 2) . '/application/');
 
-function log_message($level, $message) { error_log($message); }
+// Simulate production log_threshold = 0.
+function log_message($level, $message) {}
 function show_error($message, $status = 500)
 {
     http_response_code($status);
@@ -24,6 +25,15 @@ class MY_Controller
     public $M_Hrd;
     public $excel_download;
 }
+require APPPATH . 'libraries/Excel_download.php';
+class ExportFixtureDownload extends Excel_download
+{
+    protected function getLogDirectory()
+    {
+        return getenv('HRD_EXPORT_TEST_LOG_DIR')
+            . (isset($_GET['case']) && $_GET['case'] === 'log_failure' ? '/blocked' : '/logs');
+    }
+}
 class ExportFixtureLoader
 {
     private $controller;
@@ -31,14 +41,14 @@ class ExportFixtureLoader
     public function library($name)
     {
         require_once APPPATH . 'libraries/' . $name . '.php';
-        $this->controller->excel_download = new Excel_download();
+        $this->controller->excel_download = new ExportFixtureDownload();
     }
 }
 class ExportFixtureModel
 {
     public function get_all_laporan()
     {
-        if (isset($_GET['case']) && $_GET['case'] === 'warning') {
+        if (isset($_GET['case']) && in_array($_GET['case'], array('warning', 'warning_again', 'log_failure'), true)) {
             trigger_error('Fixture export warning', E_USER_WARNING);
         }
         return $this;
